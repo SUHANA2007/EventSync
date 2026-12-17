@@ -1,0 +1,12 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Welcome to EventSync</h1>
+<h2>Live Workshop Check-In System</h2>
+<p>Manage workshop registration and attendance.</p>
+
+<a href="{{ url_for('register') }}">Register</a>
+<br><br>
+<a href="{{ url_for('login') }}">Login</a>
+{% endblock %}

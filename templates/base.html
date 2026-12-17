@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EventSync | Workshop Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            color: #263238;
+        }
+
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #145b49;
+            color: white;
+            padding: 28px 18px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: #c5e4da;
+            margin-bottom: 35px;
+        }
+
+        .nav-heading {
+            font-size: 11px;
+            color: #b7d6cc;
+            margin: 24px 10px 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ecf7f2;
+            text-decoration: none;
+            padding: 12px;
+            margin: 5px 0;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover {
+            background: #267963;
+        }
+
+        .main-area {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            background: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5eae8;
+        }
+
+        .topbar h2 {
+            margin: 0;
+            color: #145b49;
+        }
+
+        .workspace {
+            padding: 30px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .container {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        h1, h2, h3 {
+            color: #176b55;
+        }
+
+        input, textarea, select {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccd5d1;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+            color: #222;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button, input[type="submit"] {
+            background: #176b55;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover, input[type="submit"]:hover {
+            background: #10513f;
+        }
+
+        a {
+            color: #176b55;
+        }
+
+        .message {
+            padding: 13px;
+            background: #e8f5e9;
+            color: #176b55;
+            margin-bottom: 15px;
+            border-radius: 7px;
+        }
+
+        @media (max-width: 750px) {
+            .app-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .brand-subtitle {
+                margin-bottom: 15px;
+            }
+
+            .nav-heading {
+                margin-top: 15px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 3px;
+            }
+
+            .workspace {
+                padding: 18px;
+            }
+
+            .topbar {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    {% if current_user.is_authenticated %}
+
+    <aside class="sidebar">
+
+        <div class="brand">EventSync</div>
+        <div class="brand-subtitle">
+            Live Workshop Management
+        </div>
+
+        <div class="nav-heading">Main Menu</div>
+
+        <a href="{{ url_for('dashboard') }}">🏠 Dashboard</a>
+
+        {% if current_user.role in ["organizer", "admin"] %}
+
+        <div class="nav-heading">Event Management</div>
+
+        <a href="{{ url_for('create_event') }}">📅 Create Event</a>
+        <a href="{{ url_for('create_session') }}">🎓 Workshop Sessions</a>
+        <a href="{{ url_for('register_participant') }}">👥 Participants</a>
+
+        {% endif %}
+
+        {% if current_user.role in ["organizer", "admin", "volunteer_checker"] %}
+
+        <div class="nav-heading">Attendance</div>
+
+        <a href="{{ url_for('qr_scanner') }}">📷 QR Scanner</a>
+        <a href="{{ url_for('checkin') }}">✅ Workshop Check-In</a>
+
+        {% endif %}
+
+    </aside>
+
+    {% endif %}
+
+    <div class="main-area">
+
+        {% if current_user.is_authenticated %}
+        <header class="topbar">
+            <h2>EventSync Dashboard</h2>
+            <span>Welcome, {{ current_user.username }}</span>
+        </header>
+        {% endif %}
+
+        <main class="workspace">
+
+            <div class="container">
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+                        <div class="message">{{ message }}</div>
+                    {% endfor %}
+                {% endwith %}
+
+                {% block content %}
+                {% endblock %}
+
+            </div>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+</html>

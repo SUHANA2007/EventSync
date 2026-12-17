@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Participant Registration</h2>
+
+<form method="POST">
+
+    {{ form.hidden_tag() }}
+
+    <p>
+        {{ form.event_id.label }}
+        {{ form.event_id() }}
+    </p>
+
+    <p>
+        {{ form.name.label }}
+        {{ form.name(placeholder="Enter participant name") }}
+    </p>
+
+    <p>
+        {{ form.email.label }}
+        {{ form.email(
+            type="email",
+            placeholder="Enter email address"
+        ) }}
+    </p>
+
+    <p>
+        {{ form.submit() }}
+    </p>
+
+</form>
+
+{% if registered_participant %}
+    <hr>
+
+    <h2>Registration Successful!</h2>
+
+    <p>
+        <strong>Name:</strong>
+        {{ registered_participant.name }}
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+        {{ registered_participant.email }}
+    </p>
+
+    <p>
+        <strong>Participant Code:</strong>
+        {{ registered_participant.participant_code }}
+    </p>
+
+    <h3>Your QR Code</h3>
+
+    <img
+        src="{{ url_for('participant_qr',
+        participant_code=registered_participant.participant_code) }}"
+        alt="Participant QR Code"
+        width="220"
+    >
+
+    <p>Show this QR code to the organizer during check-in.</p>
+
+    <a href="{{ url_for('participant_qr',
+    participant_code=registered_participant.participant_code) }}"
+    download>
+        Download QR Code
+    </a>
+{% endif %}
+
+
+<br>
+
+<a href="{{ url_for('dashboard') }}">
+    Back to Dashboard
+</a>
+
+{% endblock %}

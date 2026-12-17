@@ -1,0 +1,175 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.dashboard {
+    padding: 20px;
+    color: #263238;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.dashboard-header h1 {
+    color: #176B57;
+    margin-bottom: 5px;
+}
+
+.dashboard-header p {
+    color: #64748b;
+}
+
+.role-badge {
+    background: #d9f5e9;
+    color: #176B57;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.dashboard-card h3 {
+    color: #176B57;
+    margin-top: 0;
+}
+
+.dashboard-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.dashboard-card a {
+    display: inline-block;
+    background: #176B57;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 7px;
+    text-decoration: none;
+    margin-top: 8px;
+}
+
+.dashboard-card a:hover {
+    background: #10513f;
+}
+
+.section-title {
+    color: #176B57;
+    margin-top: 30px;
+}
+
+.profile-card {
+    background: #f0f8f5;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.logout-button {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+@media(max-width: 600px) {
+    .dashboard {
+        padding: 10px;
+    }
+}
+</style>
+
+<div class="dashboard">
+
+    <div class="dashboard-header">
+        <div>
+            <h1>Welcome, {{ user.username }}!</h1>
+            <p>Manage your workshops and participants in one place.</p>
+        </div>
+
+        <span class="role-badge">
+            {{ user.role|capitalize }}
+        </span>
+    </div>
+
+    <div class="profile-card">
+        <strong>Account Information</strong>
+        <p>Email: {{ user.email }}</p>
+        <p>Role: {{ user.role }}</p>
+    </div>
+
+    <h2 class="section-title">EventSync Dashboard</h2>
+
+    <div class="dashboard-grid">
+
+        {% if user.role in ["organizer", "admin"] %}
+
+        <div class="dashboard-card">
+            <h3>📅 Events</h3>
+            <p>Create and manage your workshop events.</p>
+            <a href="{{ url_for('create_event') }}">Create Event</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>🎓 Workshop Sessions</h3>
+            <p>Create sessions and set their capacity.</p>
+            <a href="{{ url_for('create_session') }}">Create Session</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>👥 Participants</h3>
+            <p>Register participants and generate QR codes.</p>
+            <a href="{{ url_for('register_participant') }}">Register Participant</a>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>📷 QR Scanner</h3>
+            <p>Scan participant QR codes for quick check-in.</p>
+            <a href="{{ url_for('qr_scanner') }}">Open QR Scanner</a>
+        </div>
+
+        {% endif %}
+
+        <div class="dashboard-card">
+            <h3>✅ Workshop Check-In</h3>
+            <p>Verify participant registration and check-in status.</p>
+            <a href="{{ url_for('checkin') }}">Workshop Check-In</a>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Account</h2>
+
+    <form method="POST" action="{{ url_for('logout') }}">
+        {{ logout_form.hidden_tag() }}
+        <button type="submit" class="logout-button">
+            Logout
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

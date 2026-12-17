@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Workshop Check-In</h2>
+
+<p>Enter the participant code to verify registration.</p>
+
+<form method="POST">
+
+    {{ form.hidden_tag() }}
+
+    <p>
+        {{ form.event_id.label }}
+        {{ form.event_id() }}
+    </p>
+
+    <p>
+        {{ form.session_id.label }}
+        {{ form.session_id() }}
+    </p>
+
+    <p>
+        {{ form.participant_code.label }}
+        {{ form.participant_code(
+            placeholder="Example: EVT-7BD86D64"
+        ) }}
+    </p>
+
+    <p>
+        {{ form.submit() }}
+    </p>
+
+</form>
+
+<br>
+
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Create Workshop Session</h2>
+
+<form method="POST">
+
+    {{ form.hidden_tag() }}
+
+    <p>
+        {{ form.event_id.label }}
+        {{ form.event_id() }}
+    </p>
+
+    <p>
+        {{ form.title.label }}
+        {{ form.title(placeholder="Enter session title") }}
+    </p>
+
+    <p>
+        {{ form.starts_at.label }}
+        {{ form.starts_at(type="datetime-local") }}
+    </p>
+
+    <p>
+        {{ form.ends_at.label }}
+        {{ form.ends_at(type="datetime-local") }}
+    </p>
+
+    <p>
+        {{ form.capacity.label }}
+        {{ form.capacity(placeholder="Enter maximum participants") }}
+    </p>
+
+    <p>
+        {{ form.submit() }}
+    </p>
+
+</form>
+
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+{% endblock %}

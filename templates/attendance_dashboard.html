@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Live Attendance Dashboard</h2>
+
+<p><strong>Event:</strong> {{ selected_event.title }}</p>
+<p><strong>Workshop Session:</strong> {{ selected_session.title }}</p>
+
+<hr>
+
+<h3>Attendance Summary</h3>
+
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px;">
+
+    <div style="background:#e3f2fd;padding:20px;border-radius:10px;">
+        <h4>Total Registered</h4>
+        <h2>{{ total_registered }}</h2>
+    </div>
+
+    <div style="background:#e8f5e9;padding:20px;border-radius:10px;">
+        <h4>Checked In</h4>
+        <h2>{{ checked_in_count }}</h2>
+    </div>
+
+    <div style="background:#fff3e0;padding:20px;border-radius:10px;">
+        <h4>Remaining Seats</h4>
+        <h2>{{ remaining_seats }}</h2>
+    </div>
+
+    <div style="background:#f3e5f5;padding:20px;border-radius:10px;">
+        <h4>Attendance</h4>
+        <h2>{{ attendance_percentage }}%</h2>
+    </div>
+
+</div>
+
+<hr>
+
+<h3>Participant Check-In Records</h3>
+
+<table border="1" cellpadding="10" cellspacing="0"
+       width="100%" style="border-collapse:collapse;">
+
+    <thead style="background:#1976d2;color:white;">
+        <tr>
+            <th>Participant Name</th>
+            <th>Email</th>
+            <th>Participant Code</th>
+            <th>Check-In Time</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for record, participant in checkins %}
+        <tr>
+            <td>{{ participant.name }}</td>
+            <td>{{ participant.email }}</td>
+            <td>{{ participant.participant_code }}</td>
+            <td>{{ record.checked_in_at.strftime("%d-%m-%Y %I:%M %p") }}</td>
+            <td style="color:green;"><strong>Checked In</strong></td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No participants have checked in yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+<br>
+
+<button onclick="location.reload()">Refresh Attendance</button>
+
+<br><br>
+
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+{% endblock %}

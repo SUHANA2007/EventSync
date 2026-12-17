@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Create New Event</h2>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div>
+        <label>Event Name</label><br>
+        {{ form.title(class="form-control", placeholder="Enter event name") }}
+    </div>
+
+    <br>
+
+    <div>
+        <label>Description</label><br>
+        {{ form.description(class="form-control", placeholder="Enter description") }}
+    </div>
+
+    <br>
+
+    <div>
+        <label>Location</label><br>
+        {{ form.location(class="form-control", placeholder="Enter location") }}
+    </div>
+
+    <br>
+
+    <div>
+        <label>Start Date and Time</label><br>
+        {{ form.starts_at(type="datetime-local", class="form-control") }}
+    </div>
+
+    <br>
+
+    <div>
+        <label>End Date and Time</label><br>
+        {{ form.ends_at(type="datetime-local", class="form-control") }}
+    </div>
+
+    <br>
+
+    {{ form.submit(class="btn btn-primary") }}
+
+</form>
+
+<br>
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+{% endblock %}

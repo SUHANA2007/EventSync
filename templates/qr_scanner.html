@@ -1,0 +1,72 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>EventSync - QR Code Scanner</h2>
+
+<p>Select the event and workshop session before scanning.</p>
+
+<form method="POST" action="{{ url_for('checkin') }}">
+    {{ form.hidden_tag() }}
+
+    <p>
+        {{ form.event_id.label }}
+        {{ form.event_id() }}
+    </p>
+
+    <p>
+        {{ form.session_id.label }}
+        {{ form.session_id() }}
+    </p>
+
+    <input
+        type="text"
+        name="participant_code"
+        id="participant_code"
+        placeholder="Scanned participant code"
+        required
+    >
+
+    <button type="submit" id="submit-button" disabled>
+        Confirm Check-In
+    </button>
+</form>
+
+<hr>
+
+<div id="reader" style="width:100%; max-width:450px;"></div>
+
+<h3 id="scan-result">Waiting for QR code...</h3>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<script>
+    function onScanSuccess(decodedText) {
+
+        document.getElementById("participant_code").value =
+            decodedText.trim();
+
+        document.getElementById("scan-result").innerText =
+            "QR Code detected: " + decodedText;
+
+        document.getElementById("submit-button").disabled = false;
+
+        scanner.clear();
+    }
+
+    const scanner = new Html5QrcodeScanner(
+        "reader",
+        {
+            fps: 10,
+            qrbox: { width: 250, height: 250 }
+        }
+    );
+
+    scanner.render(onScanSuccess);
+</script>
+
+<br>
+<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+{% endblock %}
